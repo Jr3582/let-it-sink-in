@@ -1,0 +1,6 @@
+@LetItSinkInApp.Api_HostAddress = http://localhost:5089
+
+GET {{LetItSinkInApp.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

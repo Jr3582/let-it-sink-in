@@ -23,15 +23,19 @@ public class PostsController : ControllerBase
 
     [HttpPost]
     public ActionResult<Post> PostQuote(Post post) {
+        if(string.IsNullOrWhiteSpace(post.Content)) return BadRequest("Post doesn't have content.");
+        if(string.IsNullOrWhiteSpace(post.AuthorName)) return BadRequest("Post is missing author.");
         post.Id = _nextId;
         _nextId++;
-        post.CreatedAt = DateTime.UtcNow;
+        post.CreatedAt = DateTimeOffset.UtcNow;
         _posts.Add(post);
         return CreatedAtAction(nameof(GetById), new { id = post.Id}, post);
     }
 
     [HttpPut("{id}")]
     public IActionResult UpdateQuote(int id, Post updated) {
+        if(string.IsNullOrWhiteSpace(updated.Content)) return BadRequest("Post doesn't have content.");
+        if(string.IsNullOrWhiteSpace(updated.AuthorName)) return BadRequest("Post is missing author.");
         var res = _posts.FirstOrDefault(post => post.Id == id);
         if(res == null) return NotFound();
         res.Content = updated.Content;

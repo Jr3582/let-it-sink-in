@@ -1,0 +1,50 @@
+using Microsoft.AspNetCore.Mvc;
+using LetItSinkInApp.Models;
+
+[ApiController]
+[Route("api/[controller]")]
+public class PostsController : ControllerBase
+{
+    // Fake DB for now
+    private static readonly List<Post> _posts = new();
+    private static int _nextId = 1;
+
+    [HttpGet]
+    public ActionResult<List<Post>> GetAll() {
+        return Ok(_posts);
+    }
+
+    [HttpGet("{id}")]
+    public ActionResult<Post> GetById(int id) {
+        var res = _posts.FirstOrDefault(post => post.Id == id);
+        if(res == null) return NotFound();
+        return Ok(res);
+    }
+
+    [HttpPost]
+    public ActionResult<Post> PostQuote(Post post) {
+        post.Id = _nextId;
+        _nextId++;
+        post.CreatedAt = DateTime.UtcNow;
+        _posts.Add(post);
+        return CreatedAtAction(nameof(GetById), new { id = post.Id}, post);
+    }
+
+    [HttpPut("{id}")]
+    public IActionResult UpdateQuote(int id, Post updated) {
+        var res = _posts.FirstOrDefault(post => post.Id == id);
+        if(res == null) return NotFound();
+        res.Content = updated.Content;
+        res.AuthorName = updated.AuthorName;
+        return NoContent();
+    }
+
+    [HttpDelete("{id}")]
+    public IActionResult DeleteQuote(int id) {
+        var res = _posts.FirstOrDefault(post => post.Id == id);
+        if(res == null) return NotFound();
+        _posts.Remove(res);
+        return NoContent();
+    }
+
+}

@@ -10,8 +10,10 @@ public class PostsController : ControllerBase
     private static int _nextId = 1;
 
     [HttpGet]
-    public ActionResult<List<Post>> GetAll() {
-        return Ok(_posts);
+    public ActionResult<List<Post>> GetAll([FromQuery] string? author) {
+        if(string.IsNullOrWhiteSpace(author)) return Ok(_posts);
+        var res = _posts.Where(post => string.Equals(post.AuthorName, author, StringComparison.OrdinalIgnoreCase)).ToList();
+        return Ok(res);
     }
 
     [HttpGet("{id}")]
@@ -30,6 +32,14 @@ public class PostsController : ControllerBase
         post.CreatedAt = DateTimeOffset.UtcNow;
         _posts.Add(post);
         return CreatedAtAction(nameof(GetById), new { id = post.Id}, post);
+    }
+
+    [HttpPost("{id}/like")]
+    public ActionResult<Post> PostLike(int id) {
+        var res = _posts.FirstOrDefault(post => post.Id == id);
+        if(res == null) return NotFound();
+        res.Likes += 1;
+        return Ok(res);
     }
 
     [HttpPut("{id}")]

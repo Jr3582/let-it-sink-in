@@ -9,6 +9,6 @@
   --color-muted: var(--color-slate-300);
   --font-sans: "Inter", sans-serif;
   --font-serif: "Playfair Display", serif;
-  --shadow-offset: 4px 4px 12px 0 var(--color-accent);
-  --shadow-offset2: 4px 4px 12px 0 var(--color-accent2);
+  --shadow-offset: 6px 6px 12px 0 var(--color-accent);
+  --shadow-offset2: 6px 6px 12px 0 var(--color-sky-600);
 }

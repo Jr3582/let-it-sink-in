@@ -4,7 +4,6 @@ import { Features } from '../../components/features/features';
 import { QuotePreview } from '../../components/quote-preview/quote-preview';
 import { Cta } from '../../components/cta/cta';
 import { Footer } from '../../components/footer/footer';
-
 @Component({
   imports: [ Hero, Features, QuotePreview, Cta, Footer ],
   selector: 'app-home',

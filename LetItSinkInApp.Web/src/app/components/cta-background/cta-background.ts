@@ -39,7 +39,7 @@ export class CtaBackground {
       let prevAges = [0, 0, 0, 0];
 
       for(let i = 0; i < 4; i++) {
-        const material = new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true })
+        const material = new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, })
         const ring = new THREE.Mesh(geometry, material);
         scene.add(ring);
         rings.push(ring);
@@ -60,7 +60,7 @@ export class CtaBackground {
             rings[i].position.set(dropX, dropY, 0);
           }
           rings[i].scale.set(age, age, age)
-          materials[i].opacity = 1 - (age / duration);
+          materials[i].opacity = 0.75 - (age / duration);
 
           prevAges[i] = age;
         }

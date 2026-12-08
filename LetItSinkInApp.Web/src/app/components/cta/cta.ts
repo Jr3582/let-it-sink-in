@@ -1,8 +1,9 @@
 import { Component } from '@angular/core';
+import { CtaBackground } from '../cta-background/cta-background';
 
 
 @Component({
-  imports: [],
+  imports: [ CtaBackground ],
   selector: 'app-cta',
   styleUrl: './cta.css',
   templateUrl: './cta.html',

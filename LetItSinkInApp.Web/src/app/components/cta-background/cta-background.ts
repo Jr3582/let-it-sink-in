@@ -10,6 +10,8 @@ import * as THREE from 'three';
 })
 export class CtaBackground {
   bg = viewChild.required<ElementRef<HTMLCanvasElement>>('canvas');
+  private frameId = 0;
+  private renderer?: THREE.WebGLRenderer;
   constructor() {
     afterNextRender(() => {
       const canvas = this.bg().nativeElement;
@@ -23,13 +25,14 @@ export class CtaBackground {
       camera.position.z = 10;
 
       const renderer = new THREE.WebGLRenderer({ canvas, alpha: true});
+      this.renderer = renderer;
 
       renderer.setSize(client_width, client_height, false);
       renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
       
-      const geometry = new THREE.RingGeometry(3, 3.025, 64);
+      const geometry = new THREE.RingGeometry(1, 1.025, 64);
 
-      const duration = 3;
+      const duration = 12;
       const rings: THREE.Mesh[] = [];
       const materials: THREE.MeshBasicMaterial[] = [];
 
@@ -44,6 +47,9 @@ export class CtaBackground {
       }
 
       const clock = new THREE.Clock();
+
+      const self = this;
+
       function animate() {
         const time = clock.getElapsedTime();
         for(let i = 0; i < 4; i++) {
@@ -60,9 +66,13 @@ export class CtaBackground {
         }
 
         renderer.render(scene, camera);
-        requestAnimationFrame(animate);
+        self.frameId = requestAnimationFrame(animate);
       }
       animate();
     })
+  }
+  ngOnDestroy() {
+    cancelAnimationFrame(this.frameId);
+    this.renderer?.dispose();
   }
 }

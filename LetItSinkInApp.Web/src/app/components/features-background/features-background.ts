@@ -8,8 +8,9 @@ import * as THREE from 'three';
   templateUrl: './features-background.html',
 })
 export class FeaturesBackground {
-
   bg = viewChild.required<ElementRef<HTMLCanvasElement>>('canvas');
+  private frameId = 0;
+  private renderer?: THREE.WebGLRenderer;
 
   constructor() {
     afterNextRender(() => {
@@ -17,17 +18,17 @@ export class FeaturesBackground {
       const scene = new THREE.Scene();
 
       const camera = new THREE.PerspectiveCamera(60, canvas.clientWidth / canvas.clientHeight, 0.1, 100);
-      camera.position.z = 5;
+      camera.position.z = 10;
 
       const renderer = new THREE.WebGLRenderer({ canvas, alpha: true });
       renderer.setSize(canvas.clientWidth, canvas.clientHeight, false);
       renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 
-      const geometry = new THREE.PlaneGeometry(30, 30, 240, 240);
-      const material = new THREE.PointsMaterial({ color: 808080, size: 0.025});
-      const plane = new THREE.Points(geometry, material);
+      const geometry = new THREE.PlaneGeometry(30, 30, 60, 60);
+      const material = new THREE.MeshBasicMaterial({ color: 0x38bdf8, wireframe: true })
+      const mesh= new THREE.Mesh(geometry, material);
 
-      scene.add(plane)
+      scene.add(mesh)
 
       renderer.render(scene, camera);
 
@@ -35,6 +36,9 @@ export class FeaturesBackground {
 
       const pos = geometry.attributes['position'];
       const original = pos.array.slice();
+
+      const self = this;
+
 
       function animate() {
         const time = clock.getElapsedTime();
@@ -47,9 +51,13 @@ export class FeaturesBackground {
         pos.needsUpdate = true;
         renderer.render(scene, camera);
 
-        requestAnimationFrame(animate);
+        self.frameId = requestAnimationFrame(animate);
       }
       animate();
     })
+  }
+  ngOnDestroy() {
+    cancelAnimationFrame(this.frameId);
+    this.renderer?.dispose();
   }
 }

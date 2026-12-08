@@ -1,5 +1,9 @@
 @import "tailwindcss";
 
+html, body {
+  overscroll-behavior: none;
+}
+
 @theme {
   --color-primary: var(--color-blue-950);
   --color-accent: var(--color-amber-400);

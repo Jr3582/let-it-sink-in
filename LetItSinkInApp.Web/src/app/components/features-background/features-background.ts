@@ -11,6 +11,8 @@ export class FeaturesBackground {
   bg = viewChild.required<ElementRef<HTMLCanvasElement>>('canvas');
   private frameId = 0;
   private renderer?: THREE.WebGLRenderer;
+  protected widthSeg = 60;
+  protected heightSeg = 60
 
   constructor() {
     afterNextRender(() => {
@@ -24,7 +26,7 @@ export class FeaturesBackground {
       renderer.setSize(canvas.clientWidth, canvas.clientHeight, false);
       renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 
-      const geometry = new THREE.PlaneGeometry(30, 30, 60, 60);
+      const geometry = new THREE.PlaneGeometry(30, 30, this.widthSeg, this.heightSeg);
       const material = new THREE.MeshBasicMaterial({ color: 0x38bdf8, wireframe: true })
       const mesh= new THREE.Mesh(geometry, material);
 

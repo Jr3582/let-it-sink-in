@@ -11,15 +11,13 @@ html, body {
   --color-accent-hover: var(--color-amber-300);
   --color-accent-hover2: var(--color-sky-300);
   --color-muted: var(--color-slate-300);
-  --font-sans: "Inter", sans-serif;
+  --font-sans: "Lato", sans-serif;
   --font-serif: "Playfair Display", serif;
   --shadow-offset: 6px 6px 12px 0 var(--color-accent);
   --shadow-offset2: 6px 6px 12px 0 var(--color-sky-600);
   --animate-bounce-slow: bounce-slow 3s infinite;
   --animate-ping-slow: ping-slow 3s cubic-bezier(0, 0, 0.2, 1) infinite;
   --animate-pulse-slow: pulse-slow 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
-
-
 }
 
 @keyframes bounce-slow {

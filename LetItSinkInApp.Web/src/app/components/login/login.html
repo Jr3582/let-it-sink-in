@@ -4,7 +4,7 @@
             <!-- LEFT PANEL  -->
             <div class="flex flex-col justify-center items-center col-span-2 justify-center gap-4 bg-primary p-2 relative overflow-hidden">
                 <app-login-background  class="absolute inset-0"/>
-                <div class="h-fit w-1/2 p-2 z-10 bg-blue-800 p-8 rounded-md shadow-black shadow-lg">
+                <div class="h-fit w-full max-w-xl p-2 z-10 bg-blue-800 p-8 rounded-md shadow-black shadow-lg border-r-4 border-b-4 border-blue-600">
                     <img src="/logo-light.svg" class="w-50 h-50"/>
                     <p class="font-serif text-8xl text-white">Let It <br> Sink In <br></p>
                     <div class="mt-4">
@@ -17,14 +17,14 @@
             </div>
             <!-- RIGHT PANEL -->
             <div class="relative z-20 flex justify-center bg-white shadow-[-8px_0_24px_rgba(125,211,252,0.4)]">
-                <div class="flex flex-col h-full w-4/5">
+                <div class="flex flex-col h-full max-w-4/5 w-full">
                     <div class="flex-1 flex items-center justify-center">
-                        <h1 class="font-serif text-black font-bold text-5xl mr-auto pl-4"><a class="cursor-pointer" href="/">Let It Sink In</a></h1>
+                        <h1 class="font-serif text-black font-bold text-5xl mr-auto pl-4"><a class="cursor-pointer" routerLink="/">Let It Sink In</a></h1>
                     </div>
 
                     <div class="flex flex-col border-2 border-black shadow-black shadow-md p-4 rounded-md my-auto h-1/2">
                         <p class="font-serif text-black font-bold text-5xl mr-auto">Welcome Back!</p>
-                        <p class="font-sans text-gray-600 mt-2">Don't have a account? <a class="underline font-bold text-black cursor-pointer">Create a new account now!</a><br> It's FREE and takes less than a minute!</p>
+                        <p class="font-sans text-gray-600 mt-2">Don't have a account? <a class="underline font-bold text-black cursor-pointer" routerLink="/sign-up">Create a new account now!</a><br> It's FREE and takes less than a minute!</p>
                         <div class="flex flex-col my-auto">
                             <div class="flex flex-col gap-8 my-auto">
                                 <input type="text" placeholder="Username" class="w-full rounded-md border border-black bg-white px-4 py-2 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-accent transition">

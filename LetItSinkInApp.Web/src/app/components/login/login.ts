@@ -1,8 +1,9 @@
 import { Component } from '@angular/core';
 import { LoginBackground } from '../login-background/login-background';
+import { RouterLink } from '@angular/router';
 
 @Component({
-  imports: [ LoginBackground ],
+  imports: [ LoginBackground, RouterLink ],
   selector: 'app-login',
   styleUrl: './login.css',
   templateUrl: './login.html',

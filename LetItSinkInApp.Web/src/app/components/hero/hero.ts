@@ -1,9 +1,9 @@
-import { Component } from '@angular/core';
-import { signal } from '@angular/core';
+import { Component, signal } from '@angular/core';
+import { RouterLink } from '@angular/router';
 
 
 @Component({
-  imports: [],
+  imports: [ RouterLink ],
   selector: 'app-hero',
   styleUrl: './hero.css',
   templateUrl: './hero.html',

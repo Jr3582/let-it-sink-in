@@ -1,0 +1,53 @@
+<section class="bg-white relative overflow-hidden">
+    <app-sign-up-background class="absolute inset-0"/>
+    <div class="flex justify-center items-center h-screen mx-auto">
+        <div class="flex relative flex-col h-1/2 w-full max-w-3xl bg-white p-4 rounded-lg border-2 border-black shadow-lg shadow-black z-20">
+            <p class="absolute right-4 top-2 font-sans text-gray-600 mt-2">Go back to the <a class="font-bold text-black cursor-pointer underline" routerLink="/">home page!</a></p>
+            <p class="font-serif font-bold text-6xl">Sign Up!</p>
+            <div class="grid grid-cols-1 flex-1">
+                <!-- LEFT PANNEL -->
+                <div class="flex items-center">
+                    <div class="flex-1 grid grid-cols-5 gap-x-6 gap-y-6">
+                        <!-- WIP IMPROVE LATER WITH DB INCORPORATED -->
+                        @if (emailTouched() && !validEmail()) {
+                            <p [hidden]="validEmail()" class="text-red font-sans text-red-600">Error Message</p>
+                        }
+                        <input type="text" placeholder="Username" class="w-full col-start-1 col-span-3 rounded-2xl border border-black bg-white px-4 py-2 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-accent transition">
+                        <button class="col-span-2 w-full rounded-2xl bg-black text-white font-sans text-xl">Sign Up</button>
+                        <input #mail (input)="email.set(mail.value)" (blur)="emailTouched.set(true)" type="text" placeholder="Email" class="w-full col-start-1 col-span-3 rounded-2xl border border-black bg-white px-4 py-2 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-accent transition">
+                        <p class="col-span-2 w-full self-start text-center text-black font-sans text-lg">Already have a account? <a class="font-bold cursor-pointer underline" routerLink="/login">Log in!</a></p>
+                        <input #pass (input)="password.set(pass.value)" type="password" placeholder="Password" class="w-full col-start-1 col-span-3 rounded-2xl border border-black bg-white px-4 py-2 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-accent transition">
+                        <div class="grid grid-cols-2 col-span-2 row-span-2 grid-rows-3 gap-2">
+                            <div class="flex items-center">
+                                <img [src]="hasLowerCase() ? '/status_icons/correct_icon.svg' : '/status_icons/incorrect_icon.svg'" class="w-4 h-4"/>
+                                <p class="text-[10px] font-sans px-1">One lowercase character</p>
+                            </div>
+                            <div class="flex items-center">
+                                <img [src]="hasUpperCase() ? '/status_icons/correct_icon.svg' : '/status_icons/incorrect_icon.svg'" class="w-4 h-4"/>
+                                <p class="text-[10px] font-sans px-1">One uppercase character</p>
+                            </div>
+                            <div class="flex items-center">
+                                <img [src]="hasNumber() ? '/status_icons/correct_icon.svg' : '/status_icons/incorrect_icon.svg'" class="w-4 h-4"/>
+                                <p class="text-[10px] font-sans px-1">One number</p>
+                            </div>
+                            <div class="flex items-center">
+                                <img [src]="hasSpecialChar() ? '/status_icons/correct_icon.svg' : '/status_icons/incorrect_icon.svg'" class="w-4 h-4"/>
+                                <p class="text-[10px] font-sans px-1">One special character</p>
+                            </div>
+                            <div class="flex items-center">
+                                <img [src]="isLongEnough() ? '/status_icons/correct_icon.svg' : '/status_icons/incorrect_icon.svg'" class="w-4 h-4"/>
+                                <p class="text-[10px] font-sans px-1">8 characters minimum</p>
+                            </div>
+                            <div class="flex items-center">
+                                <img [src]="doesItMatch() ? '/status_icons/correct_icon.svg' : '/status_icons/incorrect_icon.svg'" class="w-4 h-4"/>
+                                <p class="text-[10px] font-sans px-1">Password matches</p>
+                            </div>
+                        </div>
+                        <input #cPass (input)="confirmPass.set(cPass.value)" type="password" placeholder="Confirm Password" class="w-full col-start-1 col-span-3 rounded-2xl border border-black bg-white px-4 py-2 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-accent transition">
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>

@@ -1,15 +1,15 @@
 <header class="bg-primary">
     <div class="max-w-6xl mx-auto px-6">
         <div class="p-6 grid grid-cols-3 items-center">
-            <div class="flex flex-row items-center col-span-2">
+            <a class="flex flex-row items-center col-span-2" routerLink="/">
                 <h1 class="text-5xl font-serif items-center text-white cursor-pointer">Let It Sink In</h1>
                 <img src="/logo-light.svg" alt="Let It Sink In Logo" class="h-30 w-auto">
-            </div>
-            <nav class="flex gap-6 items-center text-xl font-serif text-white pl-6">
+            </a>
+            <nav class="flex gap-6 items-center text-lg font-serif text-white pl-6">
                 <a class="cursor-pointer">Feed</a>
-                <a class="cursor-pointer">About</a>
+                <a class="cursor-pointer" routerLink="/about">About</a>
                 <a class="cursor-pointer bg-accent2 hover:bg-accent-hover2 p-2 rounded-lg font-serif text-white border-sky-400 border-2 transition duration-300 hover:scale-105 shadow-offset2" href="/login">Login</a>
-                <a class="cursor-pointer">Sign Up</a>
+                <a class="cursor-pointer bg-accent hover:bg-accent-hover p-2 rounded-lg font-serif text-white border-yellow-500 border-2 transition duration-300 hover:scale-105 shadow-offset" routerLink="/sign-up">Sign Up</a>
             </nav>
         </div>
     </div>

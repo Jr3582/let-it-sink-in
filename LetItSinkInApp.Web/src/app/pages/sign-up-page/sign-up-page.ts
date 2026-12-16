@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { SignUp } from '../../components/sign-up/sign-up';
+import { SignUp } from '../../components/sign-up/sign-up'
 
 @Component({
   imports: [ SignUp ],

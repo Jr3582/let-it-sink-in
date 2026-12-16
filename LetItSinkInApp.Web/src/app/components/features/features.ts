@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { FeaturesBackground } from '../features-background/features-background';
+import { FeaturesBackground } from '../backgrounds/features-background/features-background';
 
 
 @Component({

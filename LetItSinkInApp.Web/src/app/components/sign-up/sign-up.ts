@@ -1,6 +1,6 @@
 import { Component, computed, ElementRef, signal, viewChild } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { SignUpBackground } from '../sign-up-background/sign-up-background';
+import { SignUpBackground } from '../backgrounds/sign-up-background/sign-up-background';
 
 @Component({
   imports: [ RouterLink, SignUpBackground ],

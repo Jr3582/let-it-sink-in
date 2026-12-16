@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
-import { QotdBackground } from '../qotd-background/qotd-background';
-import { CtaBackground } from '../cta-background/cta-background';
+import { QotdBackground } from '../backgrounds/qotd-background/qotd-background';
+import { CtaBackground } from '../backgrounds/cta-background/cta-background';
 
 @Component({
   imports: [ QotdBackground, CtaBackground ],

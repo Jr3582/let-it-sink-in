@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
-import { CtaBackground } from '../cta-background/cta-background';
+import { CtaBackground } from '../backgrounds/cta-background/cta-background';
 import { RouterLink } from '@angular/router';
-import { QotdBackground } from '../qotd-background/qotd-background';
+import { QotdBackground } from '../backgrounds/qotd-background/qotd-background';
 
 
 @Component({

@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { LoginBackground } from '../login-background/login-background';
+import { LoginBackground } from '../backgrounds/login-background/login-background';
 import { RouterLink } from '@angular/router';
 
 @Component({

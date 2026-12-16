@@ -22,7 +22,7 @@ export class QotdBackground {
       const scene = new THREE.Scene();
 
       const camera = new THREE.PerspectiveCamera(60, client_width / client_height, 0.1, 100);
-      camera.position.z = 10;
+      camera.position.z = 7;
 
       const renderer = new THREE.WebGLRenderer({ canvas, alpha: true});
       this.renderer = renderer;

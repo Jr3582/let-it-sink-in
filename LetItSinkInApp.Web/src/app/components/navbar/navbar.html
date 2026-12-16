@@ -13,10 +13,10 @@
                 <img [src]="currentUrl() === '/qotd' ? '/logo-dark.svg' : 'logo-light.svg'" alt="Let It Sink In Logo" class="h-30 w-auto">
             </a>
             <nav 
-            class="flex gap-6 items-center text-xl font-serif pl-4"           
+            class="flex gap-10 items-center text-xl font-serif pl-4 justify-end"           
             [class.text-black]="currentUrl() === '/qotd'"
             [class.text-white]="currentUrl() !== '/qotd'">
-                <a class="cursor-pointer" routerLink="/qotd">Quote of the Day</a>
+                <a class="cursor-pointer" routerLink="/qotd">QOTD</a>
                 <a class="cursor-pointer" routerLink="/about">About</a>
                 <a c
                 class="cursor-pointer bg-accent2 hover:bg-accent-hover2 p-2 rounded-lg font-serif border-sky-400 border-2 transition duration-300 hover:scale-105 shadow-offset2"

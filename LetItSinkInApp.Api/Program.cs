@@ -13,6 +13,15 @@ builder.Services.AddOpenApi();
 builder.Services.AddDbContext<AppDbContext>(o =>
     o.UseNpgsql(builder.Configuration.GetConnectionString("DefaultConnection")));
 
+// REPLACE https://letitsinkin.com WITH ACTUAL URL LATER
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy("AllowAngular", policy => 
+        policy.WithOrigins("http://localhost:4200")
+            .AllowAnyHeader()
+            .AllowAnyMethod());
+});
+
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
@@ -20,6 +29,8 @@ if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
 }
+
+app.UseCors("AllowAngular");
 
 app.UseHttpsRedirection();
 

@@ -18,6 +18,7 @@ html, body {
   --animate-bounce-slow: bounce-slow 3s infinite;
   --animate-ping-slow: ping-slow 3s cubic-bezier(0, 0, 0.2, 1) infinite;
   --animate-pulse-slow: pulse-slow 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  --animate-glow: glow 3s ease-in-out infinite;
 }
 
 @keyframes bounce-slow {
@@ -40,4 +41,9 @@ html, body {
     transform: scale(2);
     opacity: 0;
   }
+}
+
+@keyframes glow {
+  0%, 100% { box-shadow: 0 0 12px var(--color-accent); }
+  50% { box-shadow: 0 0 64px var(--color-accent); }
 }

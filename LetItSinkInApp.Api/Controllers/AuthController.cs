@@ -52,4 +52,23 @@ public class AuthController : ControllerBase
         return Ok(userResponse);
     }
 
+    [HttpPost("login")]
+    public async Task<IActionResult> Login(LoginRequest loginRequest)
+    {
+        var user = await _context.Users.FirstOrDefaultAsync(user => user.Username == loginRequest.Username.ToLower());
+        if(user == null) return Unauthorized("Incorrect username or password");
+        var hasher = new PasswordHasher<User>();
+        var res = hasher.VerifyHashedPassword(user, user.PasswordHash, loginRequest.Password);
+        if(res == PasswordVerificationResult.Failed) return Unauthorized("Incorrect username or password");
+        
+        var userResponse = new UserResponse
+        {
+            Id = user.Id,
+            Username = user.Username,
+            Email = user.Email,
+            CreatedAt = user.CreatedAt
+        };
+        return Ok(userResponse);
+    }
+
 }

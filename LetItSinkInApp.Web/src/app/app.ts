@@ -21,7 +21,7 @@ export class App {
   )
 
   showNavbar = computed(() => 
-    this.currentUrl() !== '/login' && this.currentUrl() !== '/sign-up'
+    this.currentUrl() !== '/login' && this.currentUrl() !== '/sign-up' && this.currentUrl() !== '/main'
   )
 
   protected readonly title = signal('LetItSinkInApp.Web');

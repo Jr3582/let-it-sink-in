@@ -1,7 +1,8 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { QotdBackground } from '../backgrounds/qotd-background/qotd-background';
 import { Quotes } from '../../services/quotes';
 import { toSignal } from '@angular/core/rxjs-interop';
+import { catchError, of } from 'rxjs';
 
 @Component({
   imports: [ QotdBackground ],
@@ -11,5 +12,14 @@ import { toSignal } from '@angular/core/rxjs-interop';
 })
 export class Qotd {
   private quotesService = inject(Quotes);
-  quote = toSignal(this.quotesService.getToday());
+  error = signal(false);
+
+  quote = toSignal(
+    this.quotesService.getToday().pipe(
+      catchError(() => {
+        this.error.set(true);
+        return of(undefined);
+      })
+    )
+  );
 }

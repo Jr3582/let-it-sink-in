@@ -4,10 +4,14 @@
         <div class="flex border-2 border-black w-1/2 p-8 rounded-md shadow-[0_0_24px_var(--color-accent)] transition duration-300 hover:scale-105 animate-glow bg-amber-300 z-10">
             <div class="flex flex-col justify-center items-center w-full h-1/2 p-">
             @if (quote(); as q) {
-                <p class="text-3xl font-serif leading-loose">
+                <p class="text-3xl font-serif leading-loose text-center">
                     "{{ q.content }}"
                 </p>
                 <p class="text-2xl font-serif text-center mt-4">~{{ q.authorName }}</p>
+            } @else if (error(); as e) {
+                <p class="text-3xl font-serif leading-loose">
+                    Couldn't load today's quote. Please try again later!
+                </p>
             } @else {
                 <p class="text-3xl font-serif">Loading...</p>
             }

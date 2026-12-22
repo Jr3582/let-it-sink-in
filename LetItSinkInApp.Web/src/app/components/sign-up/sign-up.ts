@@ -21,4 +21,6 @@ export class SignUp {
   hasNumber = computed(() => /[0-9]/.test(this.password()));
   doesItMatch = computed(() => this.password() === this.confirmPass());
   validEmail = computed(() => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(this.email()));
+
+  isValidLogin = computed(() => this.isLongEnough() && this.hasSpecialChar() && this.hasLowerCase() && this.hasUpperCase() && this.doesItMatch() && this.validEmail());
 }

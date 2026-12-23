@@ -9,12 +9,13 @@
                 <div class="flex items-center">
                     <div class="flex-1 grid grid-cols-5 gap-x-6 gap-y-6">
                         <!-- WIP IMPROVE LATER WITH DB INCORPORATED -->
-                        @if (emailTouched() && !validEmail()) {
-                            <p [hidden]="validEmail()" class="text-red font-sans text-red-600">Error Message</p>
+                        @if (errorMessage()) {
+                            <p class="text-red font-sans text-red-600 col-span-3">{{ errorMessage() }}</p>
                         }
-                        <input type="text" placeholder="Username" class="w-full col-start-1 col-span-3 rounded-2xl border border-black bg-white px-4 py-2 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-accent transition">
+                        <input type="text" #uname (input)="username.set(uname.value)" placeholder="Username" class="w-full col-start-1 col-span-3 rounded-2xl border border-black bg-white px-4 py-2 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-accent transition">
                         <button 
                         [disabled]="!isValidLogin()"
+                        (click)="onSubmit()"
                         class="col-span-2 w-full rounded-2xl bg-black text-white font-sans text-xl cursor-pointer disabled:bg-gray-200 disabled:text-gray-600 disabled:cursor-default">Sign Up</button>
                         <input #mail (input)="email.set(mail.value)" (blur)="emailTouched.set(true)" type="text" placeholder="Email" class="w-full col-start-1 col-span-3 rounded-2xl border border-black bg-white px-4 py-2 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-accent transition">
                         <p class="col-span-2 w-full self-start text-center text-black font-sans text-lg">Already have a account? <a class="font-bold cursor-pointer underline" routerLink="/login">Log in!</a></p>

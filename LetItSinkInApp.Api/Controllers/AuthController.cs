@@ -22,13 +22,13 @@ public class AuthController : ControllerBase
     [HttpPost("register")]
     public async Task<IActionResult> Register(RegisterRequest request)
     {
-        if(string.IsNullOrWhiteSpace(request.Email) || string.IsNullOrWhiteSpace(request.Username)) return BadRequest("Empty username or email");
-        if(!Regex.IsMatch(request.Email, @"^[^@\s]+@[^@\s]+\.[^@\s]+$", RegexOptions.IgnoreCase)) return BadRequest("Email format is incorrect");
+        if(string.IsNullOrWhiteSpace(request.Email) || string.IsNullOrWhiteSpace(request.Username)) return BadRequest("Error: Empty username or email");
+        if(!Regex.IsMatch(request.Email, @"^[^@\s]+@[^@\s]+\.[^@\s]+$", RegexOptions.IgnoreCase)) return BadRequest("Error: Email format is incorrect");
         if(request.Password.Length < 8 || !Regex.IsMatch(request.Password, @"[0-9]") || !Regex.IsMatch(request.Password, @"[a-z]") || !Regex.IsMatch(request.Password, @"[A-Z]") || !Regex.IsMatch(request.Password, @"[^A-Za-z0-9]")) return BadRequest("Bad password");
         var userSearch = await _context.Users.FirstOrDefaultAsync(user => user.Username == request.Username.ToLower());
-        if(userSearch != null) return Conflict("Username already exists!");
+        if(userSearch != null) return Conflict("Error: Username already exists!");
         var emailSearch = await _context.Users.FirstOrDefaultAsync(user => user.Email == request.Email.ToLower());
-        if(emailSearch != null) return Conflict("Email already exists!");
+        if(emailSearch != null) return Conflict("Error: Email already exists!");
         var hasher = new PasswordHasher<string>();
         var passwordHash = hasher.HashPassword(request.Username, request.Password);
         var newUser = new User
@@ -56,10 +56,10 @@ public class AuthController : ControllerBase
     public async Task<IActionResult> Login(LoginRequest loginRequest)
     {
         var user = await _context.Users.FirstOrDefaultAsync(user => user.Username == loginRequest.Username.ToLower());
-        if(user == null) return Unauthorized("Incorrect username or password");
+        if(user == null) return Unauthorized("Error: Incorrect username or password");
         var hasher = new PasswordHasher<User>();
         var res = hasher.VerifyHashedPassword(user, user.PasswordHash, loginRequest.Password);
-        if(res == PasswordVerificationResult.Failed) return Unauthorized("Incorrect username or password");
+        if(res == PasswordVerificationResult.Failed) return Unauthorized("Error: Incorrect username or password");
         
         var userResponse = new UserResponse
         {

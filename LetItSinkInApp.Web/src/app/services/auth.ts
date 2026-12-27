@@ -1,7 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Service } from '@angular/core';
-import { UserLogin, Register, UserResponse } from '../models/auth';
-import { Observable } from 'rxjs';
+import { UserLogin, Register, UserResponse, LoginResponse } from '../models/auth';
+import { Observable, tap } from 'rxjs';
 
 @Service()
 export class Auth {
@@ -15,9 +15,15 @@ export class Auth {
         return res;
     }
     
-    login(data: UserLogin): Observable<UserResponse>{
-        var res =  this.http.post<UserResponse>(this.apiUrlLogin, data);
+    login(data: UserLogin): Observable<LoginResponse>{
+        var res =  this.http.post<LoginResponse>(this.apiUrlLogin, data).pipe(
+            tap(res => localStorage.setItem('token', res.token))
+        );
 
         return res;
+    }
+
+    logout() {
+        localStorage.removeItem('token');
     }
 }

@@ -15,3 +15,8 @@ export interface UserResponse {
     email: string;
     createdAt: string;
 }
+
+export interface LoginResponse {
+    token: string;
+    userResponse: UserResponse;
+}

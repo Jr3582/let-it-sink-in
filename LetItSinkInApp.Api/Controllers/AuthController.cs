@@ -5,6 +5,11 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Identity;
 using LetItSinkInApp.Api.Dtos;
 using System.Text.RegularExpressions;
+using System.Security.Claims;
+using Microsoft.IdentityModel.Tokens;
+using System.Text;
+using Microsoft.IdentityModel.JsonWebTokens;
+using Microsoft.AspNetCore.Authorization;
 
 namespace LetItSinkInApp.Controllers;
 
@@ -14,9 +19,11 @@ public class AuthController : ControllerBase
 {
     //DB CONTEXT
     private readonly AppDbContext _context;
+    private readonly IConfiguration _configuration;
 
-    public AuthController(AppDbContext context) {
+    public AuthController(AppDbContext context, IConfiguration configuration ) {
         this._context = context;
+        this._configuration = configuration;
     }
     
     [HttpPost("register")]
@@ -68,7 +75,45 @@ public class AuthController : ControllerBase
             Email = user.Email,
             CreatedAt = user.CreatedAt
         };
-        return Ok(userResponse);
+
+        var token = GenerateToken(user);
+        
+        var loginResponse = new LoginResponse
+        {
+            Token = token,
+            UserResponse = userResponse
+        };
+        
+        return Ok(loginResponse);
+    }
+
+    private string GenerateToken(User user)
+    {
+        List<Claim> claims = [
+            new Claim(JwtRegisteredClaimNames.Sub, user.Id.ToString()),
+            new Claim(JwtRegisteredClaimNames.UniqueName, user.Username)
+        ];
+
+        var key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(_configuration["Jwt:Key"] ?? throw new InvalidOperationException("Jwt:Key is missing")));
+        
+        var creds = new SigningCredentials(key, SecurityAlgorithms.HmacSha256);
+
+        var descriptor = new SecurityTokenDescriptor
+        {
+            Subject = new ClaimsIdentity(claims),
+            Expires = DateTime.UtcNow.AddHours(12),
+            Issuer = _configuration["Jwt:Issuer"],
+            Audience = _configuration["Jwt:Audience"],
+            SigningCredentials = creds
+        };
+        return new JsonWebTokenHandler().CreateToken(descriptor);
+    }
+
+    [Authorize]
+    [HttpGet("me")]
+    public IActionResult Me()
+    {
+        return Ok("You're authenticated!");
     }
 
 }

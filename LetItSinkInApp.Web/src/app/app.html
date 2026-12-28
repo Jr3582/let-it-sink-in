@@ -1,5 +1,7 @@
 @if (showNavbar()) {
     <app-navbar/>
+} @else if (showMainNavbar()) {
+    <app-main-navbar />
 }
 
 <router-outlet />

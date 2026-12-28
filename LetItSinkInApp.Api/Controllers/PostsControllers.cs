@@ -2,6 +2,9 @@ using Microsoft.AspNetCore.Mvc;
 using LetItSinkInApp.Models;
 using LetItSinkInApp.Data;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.AspNetCore.Authorization;
+using LetItSinkInApp.Api.Dtos;
+using System.Security.Claims;
 
 namespace LetItSinkInApp.Controllers;
 
@@ -17,9 +20,9 @@ public class PostsController : ControllerBase
     }
 
     [HttpGet]
-    public ActionResult<List<Post>> GetAll([FromQuery] string? author) {
+    public async Task<ActionResult<List<Post>>> GetAllAsync([FromQuery] string? author) {
         if(string.IsNullOrWhiteSpace(author)) return Ok(_context.Posts.ToList());
-        var res = _context.Posts.Where(post => EF.Functions.ILike(post.AuthorName, author)).ToList();
+        var res = await _context.Posts.Where(post => post.User.Username == author.ToLower()).ToListAsync();
         return Ok(res);
     }
 
@@ -30,14 +33,34 @@ public class PostsController : ControllerBase
         return Ok(res);
     }
 
+    [Authorize]
     [HttpPost]
-    public ActionResult<Post> PostQuote(Post post) {
-        if(string.IsNullOrWhiteSpace(post.Content)) return BadRequest("Post doesn't have content.");
-        if(string.IsNullOrWhiteSpace(post.AuthorName)) return BadRequest("Post is missing author.");
-        post.CreatedAt = DateTimeOffset.UtcNow;
+    public async Task<ActionResult<PostResponse>> PostQuote(CreatePostRequest postRequest) {
+        if(string.IsNullOrWhiteSpace(postRequest.Content)) return BadRequest("Post doesn't have content.");
+        var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+        var username = User.FindFirstValue(ClaimTypes.Name);
+        if(userId is null) return Unauthorized();
+        if(username is null) return BadRequest("Invalid Username");
+        var post = new Post
+        {
+            UserId = int.Parse(userId),
+            Content = postRequest.Content
+
+        };
+
         _context.Posts.Add(post);
-        _context.SaveChanges();
-        return CreatedAtAction(nameof(GetById), new { id = post.Id}, post);
+        await _context.SaveChangesAsync();
+
+        var postResponse = new PostResponse
+        {
+            Id = post.Id,
+            Content = post.Content,
+            UserId = post.UserId,
+            Username = username,
+            CreatedAt = post.CreatedAt,
+            Likes = post.Likes
+        };
+        return Ok(postResponse);
     }
 
     [HttpPost("{id}/like")]
@@ -52,11 +75,11 @@ public class PostsController : ControllerBase
     [HttpPut("{id}")]
     public IActionResult UpdateQuote(int id, Post updated) {
         if(string.IsNullOrWhiteSpace(updated.Content)) return BadRequest("Post doesn't have content.");
-        if(string.IsNullOrWhiteSpace(updated.AuthorName)) return BadRequest("Post is missing author.");
+        if(string.IsNullOrWhiteSpace(updated.User.Username)) return BadRequest("Post is missing author.");
         var res = _context.Posts.FirstOrDefault(post => post.Id == id);
         if(res == null) return NotFound();
         res.Content = updated.Content;
-        res.AuthorName = updated.AuthorName;
+        res.User.Username = updated.User.Username;
         _context.SaveChanges();
         return NoContent();
     }

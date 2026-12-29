@@ -20,15 +20,40 @@ public class PostsController : ControllerBase
     }
 
     [HttpGet]
-    public async Task<ActionResult<List<Post>>> GetAllAsync([FromQuery] string? author) {
-        if(string.IsNullOrWhiteSpace(author)) return Ok(_context.Posts.ToList());
-        var res = await _context.Posts.Where(post => post.User.Username == author.ToLower()).ToListAsync();
+    public async Task<ActionResult<List<PostResponse>>> GetAllAsync([FromQuery] string? author) {
+        var query = _context.Posts.AsQueryable();
+        
+        if(!string.IsNullOrWhiteSpace(author))
+        {
+            query = query.Where(post => post.User.Username == author.ToLower());
+        }
+        var res = await query
+        .Select(post => new PostResponse
+        {
+            Id = post.Id,
+            Content = post.Content,
+            UserId = post.UserId,
+            Username = post.User.Username,
+            CreatedAt = post.CreatedAt,
+            Likes = post.Likes
+        }).ToListAsync();
         return Ok(res);
     }
 
+    [Authorize]
     [HttpGet("{id}")]
-    public ActionResult<Post> GetById(int id) {
-        var res = _context.Posts.FirstOrDefault(post => post.Id == id);
+    public async Task<ActionResult<PostResponse>> GetById(int id) {
+        var res = await _context.Posts
+        .Where(post => post.Id == id)
+        .Select(post => new PostResponse
+        {
+            Id = post.Id,
+            Content = post.Content,
+            UserId = post.UserId,
+            Username = post.User.Username,
+            CreatedAt = post.CreatedAt,
+            Likes = post.Likes
+        }).FirstOrDefaultAsync();
         if(res == null) return NotFound();
         return Ok(res);
     }
@@ -63,33 +88,63 @@ public class PostsController : ControllerBase
         return Ok(postResponse);
     }
 
+    [Authorize]
     [HttpPost("{id}/like")]
-    public ActionResult<Post> PostLike(int id) {
-        var res = _context.Posts.FirstOrDefault(post => post.Id == id);
+    public async Task<ActionResult<PostResponse>> PostLike(int id) {
+        var post = await _context.Posts.FirstOrDefaultAsync(post => post.Id == id);
+        if(post == null) return NotFound();
+        post.Likes += 1;
+        await _context.SaveChangesAsync();
+        var res = await _context.Posts
+        .Where(post => post.Id == id)
+        .Select(post => new PostResponse
+        {
+            Id = post.Id,
+            Content = post.Content,
+            UserId = post.UserId,
+            Username = post.User.Username,
+            CreatedAt = post.CreatedAt,
+            Likes = post.Likes
+        }).FirstOrDefaultAsync();
         if(res == null) return NotFound();
-        res.Likes += 1;
-        _context.SaveChanges();
         return Ok(res);
     }
 
+    [Authorize]
     [HttpPut("{id}")]
-    public IActionResult UpdateQuote(int id, Post updated) {
-        if(string.IsNullOrWhiteSpace(updated.Content)) return BadRequest("Post doesn't have content.");
-        if(string.IsNullOrWhiteSpace(updated.User.Username)) return BadRequest("Post is missing author.");
-        var res = _context.Posts.FirstOrDefault(post => post.Id == id);
+    public async Task<IActionResult> UpdateQuote(int id, UpdatePostRequest updatePostRequest) {
+        if(string.IsNullOrWhiteSpace(updatePostRequest.Content)) return BadRequest("Post doesn't have content.");
+        var post = await _context.Posts.FirstOrDefaultAsync(post => post.Id == id);
+        var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+        if(post == null) return NotFound();
+        if(int.Parse(userId) != post.UserId) return Forbid();
+        post.Content = updatePostRequest.Content;
+        await _context.SaveChangesAsync();
+        var res = await _context.Posts
+        .Where(post => post.Id == id)
+        .Select(post => new PostResponse
+        {
+            Id = post.Id,
+            Content = post.Content,
+            UserId = post.UserId,
+            Username = post.User.Username,
+            CreatedAt = post.CreatedAt,
+            Likes = post.Likes
+        }).FirstOrDefaultAsync();
         if(res == null) return NotFound();
-        res.Content = updated.Content;
-        res.User.Username = updated.User.Username;
-        _context.SaveChanges();
-        return NoContent();
+        return Ok(res);
     }
 
+    [Authorize]
     [HttpDelete("{id}")]
-    public IActionResult DeleteQuote(int id) {
-        var res = _context.Posts.FirstOrDefault(post => post.Id == id);
-        if(res == null) return NotFound();
-        _context.Posts.Remove(res);
-        _context.SaveChanges();
+    public async Task<IActionResult> DeleteQuote(int id) {
+        var post = await _context.Posts.FirstOrDefaultAsync(post => post.Id == id);
+        var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+        if(post == null) return NotFound();
+        if(int.Parse(userId) != post.UserId) return Forbid();
+        _context.Posts.Remove(post);
+        await _context.SaveChangesAsync();
+
         return NoContent();
     }
 

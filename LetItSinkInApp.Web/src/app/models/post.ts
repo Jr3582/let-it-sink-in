@@ -1,7 +1,8 @@
 export interface Post {
     id: number;
     content: string;
-    authorName: string;
+    userId: number;
+    username: string;
     createdAt: string;
     likes: number;
 }

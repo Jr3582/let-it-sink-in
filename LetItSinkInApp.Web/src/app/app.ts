@@ -3,10 +3,11 @@ import { RouterOutlet, Router, NavigationEnd  } from '@angular/router';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { Navbar } from './components/navbar/navbar';
 import { filter, map } from 'rxjs';
-import { MainNavbar } from './components/main-navbar/main-navbar';
+import { MainNavbarSide } from './components/main-navbar-side/main-navbar-side';
+import { MainNavbarTop } from './components/main-navbar-top/main-navbar-top';
 
 @Component({
-  imports: [RouterOutlet, Navbar, MainNavbar],
+  imports: [ RouterOutlet, Navbar, MainNavbarSide, MainNavbarTop ],
   selector: 'app-root',
   styleUrl: './app.css',
   templateUrl: './app.html',

@@ -1,1 +1,37 @@
-<p>main works!</p>
+<div class="flex flex-col items-center shrink-0 max-w-6xl mx-auto h-screen bg-green-600">
+    <div class="flex justify-center w-full bg-blue-600 pt-2 pb-2">
+        <article class="w-full max-w-md bg-white rounded-md">
+
+            <header class="flex flex-row justify-start items-center pt-2 pb-2 pl-2">
+                <div class="rounded-full w-8 h-8 bg-black"></div>
+                <p class="ml-4 font-sans font-bold">Username</p>
+                <button class="cursor-pointer ml-auto mr-2 text-2xl"><i class="fa-solid fa-ellipsis text-2xl"></i></button>
+            </header>
+
+            <div class="flex aspect-[4/5] bg-red-600">
+            </div>
+
+            <footer class="flex flex-row items-center justify-start pl-2 pt-2 pb-2 gap-2">
+                <button><i class="fa-regular fa-heart text-4xl"></i></button>
+                <button><i class="fa-regular fa-comment text-4xl"></i></button>
+                <button><i class="fa-regular fa-paper-plane text-4xl"></i></button>
+                <button class="ml-auto"><i class="fa-regular fa-bookmark text-4xl"></i></button>
+            </footer>
+
+            <div class="flex flex-col ml-2 pb-2 gap-2 font-sans">
+                <p>How many people liked this</p>
+                <p class="mt-2 mb-2 max-h-[72px]">Info about the post<button class="font-bold text-gray-600/50"> ... more</button></p>
+                <p class="text-gray-600/50 font-bold text-sm">How many comments</p>
+                <p class="text-gray-600/50 text-sm">How many likes</p>
+            </div>
+
+            <div class="bg-gray-300 h-fit p-2 w-full border-t-1 border-gray-600 rounded-b-md">
+                <div class="flex flex-row justify-start items-center">
+                    <button><i class="fa-regular fa-face-smile-beam text-4xl"></i></button>
+                    <input class="text-gray-600 font-sans font-bold ml-4 w-full mr-2 h-fit focus:outline-none" placeholder="Add a comment..."/>
+                    <button class="text-blue-400 ml-auto font-sans">Post</button>
+                </div>
+            </div>
+        </article>
+    </div>
+</div>
